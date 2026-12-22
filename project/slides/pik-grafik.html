@@ -1,0 +1,43 @@
+<section id="pik-grafik">
+<p class="eyebrow">Условный пример · вариант А, 5 МВт / 23,58 МВт·ч</p>
+<h2>Суточный цикл: заряд ночью, выдача в пик</h2>
+<div style="display:flex;gap:32px">
+<div style="position:relative;width:1184px;height:580px;flex:none">
+<svg aria-label="Суточный график мощности СНЭ: заряд около 2,8 МВт с 23 до 7 часов, разряд 5 МВт с 17 до 21 часа" style="position:absolute;left:80px;top:0" width="1104" height="520" viewBox="0 0 1104 520">
+<rect x="782" y="10" width="184" height="500" fill="#F2B134" opacity="0.22"/>
+<g stroke="#C9D3CE" stroke-width="1">
+<line x1="0" y1="10" x2="1104" y2="10"/><line x1="0" y1="110" x2="1104" y2="110"/><line x1="0" y1="210" x2="1104" y2="210"/><line x1="0" y1="410" x2="1104" y2="410"/><line x1="0" y1="510" x2="1104" y2="510"/>
+</g>
+<g fill="#8DA4B8">
+<rect x="6" y="310" width="34" height="142"/><rect x="52" y="310" width="34" height="142"/><rect x="98" y="310" width="34" height="142"/><rect x="144" y="310" width="34" height="142"/><rect x="190" y="310" width="34" height="142"/><rect x="236" y="310" width="34" height="142"/><rect x="282" y="310" width="34" height="142"/><rect x="1064" y="310" width="34" height="142"/>
+</g>
+<g fill="#0A7A55">
+<rect x="788" y="60" width="34" height="250"/><rect x="834" y="60" width="34" height="250"/><rect x="880" y="60" width="34" height="250"/><rect x="926" y="60" width="34" height="250"/>
+</g>
+<line x1="0" y1="310" x2="1104" y2="310" stroke="#0F1F2C" stroke-width="3"/>
+</svg>
+<p class="lbl-pin" style="left:0;top:-4px;width:64px;text-align:right">+6</p>
+<p class="lbl-pin" style="left:0;top:96px;width:64px;text-align:right">+4</p>
+<p class="lbl-pin" style="left:0;top:196px;width:64px;text-align:right">+2</p>
+<p class="lbl-pin" style="left:0;top:296px;width:64px;text-align:right">0</p>
+<p class="lbl-pin" style="left:0;top:396px;width:64px;text-align:right">−2</p>
+<p class="lbl-pin" style="left:0;top:496px;width:64px;text-align:right">−4</p>
+<p class="lbl-pin" style="left:50px;top:536px;width:60px;text-align:center">0</p>
+<p class="lbl-pin" style="left:326px;top:536px;width:60px;text-align:center">6</p>
+<p class="lbl-pin" style="left:602px;top:536px;width:60px;text-align:center">12</p>
+<p class="lbl-pin" style="left:878px;top:536px;width:60px;text-align:center">18</p>
+<p class="lbl-pin" style="left:1124px;top:536px;width:60px;text-align:center">24 ч</p>
+<p class="lbl-pin" style="left:560px;top:24px;color:#075E41;font-weight:600">разряд 5 МВт × 4 ч</p>
+<p class="lbl-pin" style="left:96px;top:466px;color:#3E5568;font-weight:600">заряд ≈ 2,8 МВт × 8 ч</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:28px">
+<div class="legend-line"><div style="width:40px;height:28px;background:#0A7A55;flex:none"></div><p class="small" style="color:#0F1F2C"><b>Разряд</b> — выдача в сеть в пиковые часы</p></div>
+<div class="legend-line"><div style="width:40px;height:28px;background:#8DA4B8;flex:none"></div><p class="small" style="color:#0F1F2C"><b>Заряд</b> ночью в пределах обновлённого лимита</p></div>
+<div class="legend-line"><div style="width:40px;height:28px;background:#F2B134;opacity:0.5;flex:none"></div><p class="small" style="color:#0F1F2C"><b>Пиковые часы</b> — здесь условно 17–21 ч</p></div>
+<div style="flex:1"></div>
+<p class="small">Допущения: разряд 20 МВт·ч (85% ёмкости), КПД цикла ≈ 0,88. Часы пиковой нагрузки берутся для региона; режим задаёт диспетчер через EMS.</p>
+</div>
+</div>
+<div class="logo-badge"><img src="/_blob/9426e3e56a80a0612becac71f6dd5278" alt="Логотип ANTAGRUS" width="256" height="81"></div>
+<aside>Мощность в МВт: плюс — выдача, минус — заряд. Цифры условные. Фактические пиковые часы и разрешённая мощность выдачи уточняются по региону и техническим условиям.</aside>
+</section>

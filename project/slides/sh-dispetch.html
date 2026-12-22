@@ -1,0 +1,50 @@
+<section id="sh-dispetch" class="has-foot">
+<p class="eyebrow">Структурная схема · диспетчеризация</p>
+<h2>Три уровня управления СНЭ</h2>
+<div style="position:relative;width:1664px;height:620px">
+<div class="lane" style="left:0;top:0;width:1664px;height:175px"><p>Уровень ДП</p></div>
+<div class="lane" style="left:0;top:190px;width:1664px;height:170px"><p>Уровень станции</p></div>
+<div class="lane" style="left:0;top:400px;width:1664px;height:220px"><p>Полевой уровень</p></div>
+<svg data-alt="decorative" style="position:absolute;left:0;top:0" width="1664" height="620" viewBox="0 0 1664 620">
+<g stroke="#0A7A55" stroke-width="4">
+<line x1="395" y1="152" x2="395" y2="205"/>
+<line x1="755" y1="152" x2="755" y2="205"/>
+<line x1="1095" y1="152" x2="1095" y2="205"/>
+<line x1="1460" y1="152" x2="1460" y2="205"/>
+<line x1="560" y1="270" x2="590" y2="270"/>
+</g>
+<g stroke="#0F1F2C" stroke-width="3">
+<line x1="395" y1="335" x2="395" y2="380"/>
+<line x1="755" y1="335" x2="755" y2="380"/>
+<line x1="1095" y1="335" x2="1095" y2="380"/>
+<line x1="1460" y1="335" x2="1460" y2="380"/>
+<line x1="350" y1="425" x2="350" y2="380"/>
+<line x1="580" y1="425" x2="580" y2="380"/>
+<line x1="810" y1="425" x2="810" y2="380"/>
+<line x1="1040" y1="425" x2="1040" y2="380"/>
+<line x1="1270" y1="425" x2="1270" y2="380"/>
+<line x1="1520" y1="425" x2="1520" y2="380"/>
+</g>
+<line x1="230" y1="380" x2="1664" y2="380" stroke="#0F1F2C" stroke-width="7"/>
+</svg>
+<p class="lbl-pin" style="left:16px;top:366px;font-weight:600;color:#0F1F2C">ЛВС СНЭ</p>
+<p class="lbl-pin" style="left:405px;top:164px;color:#075E41;font-weight:600">ВОЛС + резерв</p>
+<div class="node tight" style="left:230px;top:22px;width:330px;height:130px"><p class="nt">ДП сетевой организации</p><p class="nsub">МЭК 60870-5-104</p></div>
+<div class="node tight" style="left:590px;top:22px;width:330px;height:130px"><p class="nt">SCADA предприятия</p><p class="nsub">АРМ оператора, архив</p></div>
+<div class="node tight" style="left:950px;top:22px;width:290px;height:130px"><p class="nt">АИИС КУЭ</p><p class="nsub">коммерческий учёт</p></div>
+<div class="node tight" style="left:1270px;top:22px;width:380px;height:130px"><p class="nt">Пожарный пост, охрана</p><p class="nsub">сигналы FSS и СТСБ</p></div>
+<div class="node tight key" style="left:230px;top:205px;width:330px;height:130px"><p class="nt">Шлюз телемеханики</p><p>МЭК 104, межсетевой экран</p></div>
+<div class="node tight key" style="left:590px;top:205px;width:330px;height:130px"><p class="nt">PPC / EMS + HMI</p><p>режимы, уставки P/Q, графики</p></div>
+<div class="node tight" style="left:950px;top:205px;width:290px;height:130px"><p class="nt">УСПД</p><p class="nsub">сбор данных учёта</p></div>
+<div class="node tight" style="left:1270px;top:205px;width:380px;height:130px"><p class="nt">Контроллер FSS</p><p class="nsub">пожарная автоматика</p></div>
+<div class="node tight bess" style="left:240px;top:425px;width:220px;height:180px"><p class="nt">BMS</p><p class="nsub">U, I, t°, SOC, SOH</p></div>
+<div class="node tight bess" style="left:470px;top:425px;width:220px;height:180px"><p class="nt">PCS</p><p class="nsub">P, Q, f, режимы</p></div>
+<div class="node tight" style="left:700px;top:425px;width:220px;height:180px"><p class="nt">Терминалы РЗА</p><p class="nsub">МЭК 61850, GOOSE</p></div>
+<div class="node tight" style="left:930px;top:425px;width:220px;height:180px"><p class="nt">TMS</p><p class="nsub">Modbus TCP</p></div>
+<div class="node tight" style="left:1160px;top:425px;width:220px;height:180px"><p class="nt">Счётчики</p><p class="nsub">заряд, разряд, СН</p></div>
+<div class="node tight" style="left:1390px;top:425px;width:260px;height:180px"><p class="nt">Датчики FSS, камеры</p><p class="nsub">СТСБ</p></div>
+</div>
+<p class="source">Протоколы и архитектура уточняются по требованиям владельца к АСУ ТП и информационной безопасности (ТЗ, разд. 3, п. 15; разд. 8, п. 15)</p>
+<div class="logo-badge"><img src="/_blob/9426e3e56a80a0612becac71f6dd5278" alt="Логотип ANTAGRUS" width="256" height="81"></div>
+<aside>Зелёные линии — внешние каналы связи: основной по ВОЛС и резервный. Тёмная шина — локальная сеть СНЭ, кольцо Ethernet. PPC/EMS — единая точка управления: она принимает команды диспетчера и раздаёт уставки PCS, получает данные BMS, TMS, РЗА и учёта.</aside>
+</section>

@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>СНЭ для сетевых организаций и производств: технические решения</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap">
+<style>
+section {
+  --dark: #0F1F2C;
+  --light: #F3F5F1;
+  --alt: #E4EBE6;
+  --green: #0A7A55;
+  --amber: #F2B134;
+  --alert: #B4410C;
+  --body: #44525E;
+  --body-dark: #B7C6D1;
+  --line: #C9D3CE;
+  --card: #FBFCFA;
+  padding: 128px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Inter', Arial, sans-serif;
+  color: var(--body);
+  background: var(--light);
+}
+section.alt { background: var(--alt); }
+section.dark { background: var(--dark); color: var(--body-dark); }
+section.accent { background: var(--green); color: #E6F2EC; }
+section.has-foot { padding: 128px 128px 160px; }
+
+h1, h2, h3 { font-family: 'Manrope', Arial, sans-serif; color: var(--dark); margin: 0; }
+h1 { font-size: 88px; line-height: 1.08; font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: 60px; line-height: 1.1; font-weight: 700; margin-bottom: 48px; }
+h3 { font-size: 32px; line-height: 1.2; font-weight: 700; margin-bottom: 16px; }
+p { font-size: 28px; line-height: 1.45; margin: 0; }
+.dark h1, .dark h2, .dark h3, .accent h1, .accent h2, .accent h3 { color: var(--light); }
+
+.eyebrow { font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); margin-bottom: 20px; }
+.dark .eyebrow { color: var(--amber); }
+.accent .eyebrow { color: #FFE3A3; }
+.small { font-size: 24px; line-height: 1.4; }
+.source { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: #66737E; margin: 0; }
+.dark .source { color: #8FA2B0; }
+
+/* cards */
+.cards { display: grid; gap: 32px; }
+.cols-2 { grid-template-columns: 1fr 1fr; }
+.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--card); border-radius: 16px; padding: 40px; box-sizing: border-box; border-top: 6px solid var(--green); }
+.card .txt { font-size: 24px; line-height: 1.45; color: var(--body); }
+.card .tag { font-size: 24px; line-height: 1.35; font-weight: 600; color: var(--green); margin-top: 24px; }
+.card.warn { border-top-color: var(--alert); }
+.card.warn .tag { color: var(--alert); }
+.card .num { font-family: 'Manrope', Arial, sans-serif; font-size: 24px; font-weight: 800; color: var(--green); margin-bottom: 12px; letter-spacing: 0.06em; }
+
+/* big numbers */
+.kpi .val { font-family: 'Manrope', Arial, sans-serif; font-size: 88px; line-height: 1; font-weight: 800; color: var(--green); }
+.kpi .lbl { font-size: 24px; line-height: 1.4; color: var(--body); margin-top: 12px; }
+
+/* chips */
+.chip { background: var(--card); border-left: 6px solid var(--green); border-radius: 10px; padding: 18px 24px; font-size: 24px; line-height: 1.35; color: var(--dark); }
+.chip b { font-weight: 600; }
+
+/* tables */
+.tbl { width: 100%; border-collapse: collapse; font-size: 24px; line-height: 1.4; }
+.tbl th { background: var(--dark); color: var(--light); text-align: left; font-weight: 600; padding: 16px 24px; font-size: 24px; }
+.tbl td { padding: 16px 24px; border-bottom: 1px solid var(--line); color: var(--body); vertical-align: top; background: var(--card); }
+.tbl td.key { color: var(--dark); font-weight: 600; }
+.tbl td.good { color: #075E41; }
+
+/* callout */
+.callout { background: var(--dark); border-radius: 16px; padding: 28px 40px; box-sizing: border-box; }
+.callout p { color: var(--light); font-size: 26px; line-height: 1.4; }
+.callout .hl { color: var(--amber); font-weight: 600; }
+
+/* divider */
+.div-num { font-family: 'Manrope', Arial, sans-serif; font-size: 200px; line-height: 1; font-weight: 800; color: var(--amber); margin-bottom: 40px; }
+.lead { font-size: 36px; line-height: 1.35; color: var(--body-dark); margin-top: 32px; max-width: 1300px; }
+
+/* diagrams */
+.node { position: absolute; box-sizing: border-box; background: var(--card); border: 3px solid var(--dark); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: center; }
+.node p { font-size: 24px; line-height: 1.3; text-align: center; color: var(--dark); }
+.node .nsub { font-size: 24px; color: var(--body); font-weight: 400; }
+.node.key { background: var(--dark); border-color: var(--dark); }
+.node.key p { color: var(--light); }
+.node.bess { background: #DDF0E7; border-color: var(--green); }
+.lbl-pin { position: absolute; margin: 0; white-space: nowrap; font-size: 24px; line-height: 1.2; }
+
+/* steps */
+.step { display: flex; gap: 24px; align-items: flex-start; }
+.step .badge { flex: none; width: 56px; height: 56px; border-radius: 28px; background: var(--green); color: var(--light); font-family: 'Manrope', Arial, sans-serif; font-weight: 800; font-size: 28px; display: flex; align-items: center; justify-content: center; }
+.step h3 { font-size: 28px; margin-bottom: 6px; }
+.step .txt { font-size: 24px; line-height: 1.4; }
+
+/* motion */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes fadein { from { opacity: 0; } }
+.rise { animation: rise 0.6s ease-out both; }
+.fade { animation: fadein 0.7s ease-out both; }
+.d1 { animation-delay: 0.15s; }
+.d2 { animation-delay: 0.3s; }
+.d3 { animation-delay: 0.45s; }
+.d4 { animation-delay: 0.6s; }
+
+.tbl.roomy td { padding: 30px 24px; font-size: 26px; }
+.tbl.roomy th { padding: 20px 24px; }
+
+/* structural schemes */
+.lane { position: absolute; background: var(--alt); border-radius: 12px; box-sizing: border-box; padding: 16px; }
+.lane p { font-size: 24px; line-height: 1.25; font-weight: 600; color: var(--dark); width: 190px; }
+.node .nt { font-weight: 700; }
+.node.tight { padding: 10px 12px; }
+.card ul { margin: 0; padding-left: 28px; }
+.card li { font-size: 24px; line-height: 1.4; color: var(--body); margin-bottom: 10px; }
+.flowcard { background: var(--card); border-radius: 14px; padding: 24px; box-sizing: border-box; border-top: 6px solid var(--green); display: flex; flex-direction: column; }
+.flowcard .num { font-family: 'Manrope', Arial, sans-serif; font-size: 40px; font-weight: 800; color: var(--green); line-height: 1; margin-bottom: 12px; }
+.flowcard h3 { font-size: 26px; margin-bottom: 10px; }
+.flowcard .txt { font-size: 24px; line-height: 1.4; color: var(--body); }
+.flowcard .who { font-size: 24px; font-weight: 600; color: #075E41; margin-top: 16px; }
+.legend-line { display: flex; gap: 16px; align-items: center; }
+
+/* brand badge, pictures */
+.logo-badge { position: absolute; right: 128px; top: 36px; width: 256px; height: 81px; }
+.logo-badge img { display: block; width: 256px; height: 81px; }
+.pic { display: block; object-fit: cover; border-radius: 14px; }
+.cap { font-size: 24px; line-height: 1.35; color: #66737E; margin-top: 12px; }
+.viz { position: absolute; margin: 0; font-size: 24px; line-height: 1; font-weight: 600; color: #F3F5F1; background: rgba(15,31,44,0.72); padding: 10px 16px; border-radius: 8px; }
+
+</style>
+<style>
+@page { size: 1920px 1080px; margin: 0; }
+html, body { margin: 0; background: #22303b; }
+.slide-frame { width: 1920px; height: 1080px; position: relative; overflow: hidden; margin: 0 auto 24px; zoom: var(--z, 1); }
+.slide-frame > section { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+.slide-frame aside { display: none; }
+#cover > div { margin-left: -3px; padding-right: 3px; } /* шов у края фото в PDF */
+@media print {
+  .slide-frame { margin: 0; zoom: 1; break-after: page; }
+  .slide-frame:last-of-type { break-after: auto; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; animation: none !important; }
+}
+</style></head><body>
+<div class="slide-frame"><section id="cover" class="dark has-foot" style="justify-content:center;padding-top:390px">
+<img src="assets/383160f00d3509e2d0890e5ef14629ce.jpg" alt="3D-визуализация: контейнеры СНЭ на площадке у подстанции" width="920" height="1080" style="position:absolute;left:1000px;top:0;width:920px;height:1080px;object-fit:cover">
+<div style="position:absolute;left:1000px;top:0;width:320px;height:1080px;background:linear-gradient(90deg,#0F1F2C 0%,rgba(15,31,44,0) 100%)"></div>
+<img src="assets/47ee73771646db116288e366ba7de481.webp" alt="Логотип ANTAGRUS" width="840" height="283" style="position:absolute;left:76px;top:64px;width:840px;height:283px" id="e3-1ftwghs">
+<p class="eyebrow rise">Технические решения</p>
+<h1 class="rise d1" style="width:860px">Системы накопления энергии</h1>
+<p class="lead rise d2" style="width:840px">Для сетевых организаций и промышленных предприятий: мобильный бесшумный резерв и снятие дефицита мощности</p>
+<p class="source" style="width:820px" id="e5-1ftwghs">На основе ТЗ на предпроектное обследование и РД для размещения СНЭ</p>
+<aside>Два сценария одной технологии — системы накопления энергии. Для сетевых организаций — мобильная СНЭ на колёсной базе вместо дизельной РИСЭ. Для предприятия — стационарная СНЭ по ТЗ: 5 МВт / 11,79 МВт·ч с подключением на 6 или 10 кВ. Логотип на титуле анимирован; изображение справа — 3D-визуализация.</aside>
+</section>
+</div>
+<div class="slide-frame"><section id="dva-scenariya" class="alt">
+<p class="eyebrow">Два сценария применения</p>
+<h2>Одна технология — две задачи</h2>
+<div class="cards cols-2" style="flex:1">
+<div class="card rise d1" style="display:flex;flex-direction:column;padding:56px">
+<p class="num">01</p>
+<h3 style="font-size:40px">Электросетевые организации</h3>
+<p class="txt" style="font-size:28px">Восстановление электроснабжения социально значимых потребителей — больниц, школ, котельных, объектов водоснабжения — от мобильной СНЭ на колёсной базе: без шума и выхлопа, вместо дизельной РИСЭ.</p>
+<div style="flex:1"></div>
+<p class="tag">Ключевое требование: низкий уровень шума рядом с жильём и социальными объектами</p>
+</div>
+<div class="card rise d2" style="display:flex;flex-direction:column;padding:56px">
+<p class="num">02</p>
+<h3 style="font-size:40px">Промышленные предприятия</h3>
+<p class="txt" style="font-size:28px">Снятие дефицита мощности на время реконструкции центра питания: административные здания днём питаются от СНЭ, непрерывное производство — от сети.</p>
+<div style="flex:1"></div>
+<p class="tag">Ключевое требование: рост потребления без ограничения технологического процесса</p>
+</div>
+</div>
+<div class="logo-badge"><img src="assets/9426e3e56a80a0612becac71f6dd5278.png" alt="Логотип ANTAGRUS" width="256" height="81"></div>
+</section>
+</div>
+<div class="slide-frame"><section id="baza-sne" class="has-foot">
+<p class="eyebrow">Стационарная СНЭ по ТЗ · подключение 6 или 10 кВ</p>
+<h2>СНЭ 5 МВт / 11,79 МВт·ч</h2>
+<div style="display:flex;gap:64px;flex:1">
+<div style="width:560px;display:flex;flex-direction:column;justify-content:space-between">
+<div class="kpi rise d1"><p class="val">5,0 МВт</p><p class="lbl">проектная мощность на стороне переменного тока</p></div>
+<div class="kpi rise d2"><p class="val">11,79 МВт·ч</p><p class="lbl">номинальная энергоёмкость</p></div>
+<div class="kpi rise d3"><p class="val">≈ 2,4 ч</p><p class="lbl">выдачи номинальной мощности (расчётно: 11,79 / 5,0)</p></div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<h3 style="font-size:28px">Укрупнённый состав</h3>
+<p class="chip fade d1"><b>Аккумуляторы + BMS</b> — контроль U, I, t°, SOC/SOH</p>
+<p class="chip fade d1"><b>PCS</b> — двунаправленный преобразователь</p>
+<p class="chip fade d2"><b>Трансформатор и КРУ 6(10) кВ</b> — одна точка присоединения</p>
+<p class="chip fade d2"><b>EMS / HMI</b> — режимы заряда и разряда, обмен с SCADA</p>
+<p class="chip fade d3"><b>TMS и FSS</b> — терморегулирование и пожарная безопасность</p>
+<p class="chip fade d3"><b>Собственные нужды</b>, UPS, РЗА, АСКУЭ, связь</p>
+</div>
+</div>
+<p class="source">Источник: ТЗ, п. 1.3 и таблица «Базовые параметры СНЭ»</p>
+<div class="logo-badge"><img src="assets/9426e3e56a80a0612becac71f6dd5278.png" alt="Логотип ANTAGRUS" width="256" height="81"></div>
+<aside>Класс напряжения подключения — 6 или 10 кВ — выбирается по результатам предпроектного обследования. Режим — параллельная работа с сетью объекта.</aside>
+</section>
+</div>
+<div class="slide-frame"><section id="kak-vyglyadit">
+<p class="eyebrow">Стационарная СНЭ · 3D-визуализация</p>
+<h2>Как выглядит площадка СНЭ</h2>
+<div style="display:flex;gap:32px">
+<div style="width:1000px;flex:none">
+<img class="pic" src="assets/8d119560ca93b93ea1191c11ad0e5625.jpg" alt="3D-визуализация: контейнеры АКБ, блок PCS и трансформатор на площадке у подстанции" width="1000" height="596" style="width:1000px;height:596px">
+<p class="cap">Контейнеры АКБ, блок PCS и трансформатор на площадке у подстанции</p>
+</div>
+<div style="flex:1">
+<img class="pic" src="assets/7d73d3461b6885bdfefd1748bb6b4814.jpg" alt="3D-визуализация: проход между стойками АКБ внутри контейнера" width="632" height="596" style="width:632px;height:596px">
+<p class="cap">Внутри контейнера: стойки АКБ и проход обслуживания</p>
+</div>
+</div>
+<div class="logo-badge"><img src="assets/9426e3e56a80a0612becac71f6dd5278.png" alt="Логотип ANTAGRUS" width="256" height="81"></div>
+<aside>Это 3D-визуализации типового решения, а не фотографии конкретного объекта. Компоновка площадки, число контейнеров и тип трансформатора определяются в рабочей документации.</aside>
+</section>
+</div>
+<div class="slide-frame"><section id="seti-problema" class="has-foot">
+<p class="eyebrow">Сетевые организации · задача</p>
+<h2>Почему дизельная РИСЭ — не лучший резерв рядом с социальными объектами</h2>
+<div class="cards cols-3" style="flex:1">
+<div class="card warn rise d1" style="display:flex;flex-direction:column">
+<h3>Шум</h3>
+<p class="txt">Двигатель передвижной дизельной электростанции шумит всё время работы резерва, в том числе ночью.</p>
+<div style="flex:1"></div>
+<p class="tag">Ночной норматив: 45 дБА у жилых домов и школ, 40 дБА у больниц</p>
+</div>
+<div class="card warn rise d2" style="display:flex;flex-direction:column">
+<h3>Время ввода</h3>
+<p class="txt">Пуск, прогрев и приём нагрузки — потребитель остаётся без питания на время подключения и запуска установки.</p>
+<div style="flex:1"></div>
+<p class="tag">Перерыв питания для больниц и котельных критичен</p>
+</div>
+<div class="card warn rise d3" style="display:flex;flex-direction:column">
+<h3>Выбросы и топливо</h3>
+<p class="txt">Выхлопные газы в жилой зоне, завоз и хранение ГСМ, обслуживание двигателя.</p>
+<div style="flex:1"></div>
+<p class="tag">Ограничения по размещению и согласованиям</p>
+</div>
+</div>
+<p class="source">Нормативы — эквивалентный уровень звука в ночное время (23:00–7:00) по СанПиН 1.2.3685-21; применимость уточняется для конкретной площадки</p>
+<div class="logo-badge"><img src="assets/9426e3e56a80a0612becac71f6dd5278.png" alt="Логотип ANTAGRUS" width="256" height="81"></div>
+<aside>РИСЭ — резервный источник снабжения электроэнергией; у сетевых организаций это обычно передвижная дизельная электростанция. Перед выступлением сверить нормативы СанПиН 1.2.3685-21 для конкретного типа территории.</aside>
+</section>
+</div>
+<div class="slide-frame"><section id="seti-mobil" class="alt">
+<p class="eyebrow">Сетевые организации · техническое решение</p>
+<h2>Мобильная СНЭ на колёсной базе</h2>
+<div style="display:flex;gap:56px">
+<div style="width:760px;flex:none">
+<img class="pic" src="assets/2d9c7122128864ff03a899a3cd885131.jpg" alt="Фото: аварийная машина сетевой компании на шасси КАМАЗ с жёлтым кузовом-фургоном" width="760" height="570" style="width:760px;height:570px">
+<p class="cap">Фото: аварийная машина сетевой компании на шасси КАМАЗ — пример базового шасси и кузова</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p class="chip fade d1"><b>Шасси</b> — КАМАЗ, в том числе полноприводный, с кузовом-фургоном; для большей ёмкости — полуприцеп с тягачом</p>
+<p class="chip fade d1"><b>В кузове</b> — АКБ с BMS, сетеобразующий инвертор 0,4 кВ, климат-контроль, пожаротушение, кабели с разъёмами</p>
+<p class="chip fade d2"><b>Подключение</b> — к пункту подключения РИСЭ на стороне 0,4 кВ ТП, с видимым разрывом от трансформатора</p>
+<p class="chip fade d2"><b>У объекта</b> — двигатель шасси заглушён: шумят только вентиляторы охлаждения, выхлопа нет</p>
+<p class="chip fade d3"><b>Телеметрия</b> — SOC, мощность и местоположение по LTE и ГЛОНАСС передаются диспетчеру</p>
+</div>
+</div>
+<div class="logo-badge"><img src="assets/9426e3e56a80a0612becac71f6dd5278.png" alt="Логотип ANTAGRUS" width="256" height="81"></div>
+<aside>На фото — аварийная машина сетевой компании: она показывает базовое шасси и окраску. Мобильная СНЭ размещается в аналогичном кузове. Ёмкость и мощность выбираются по нагрузке социальных объектов, которые машина будет обслуживать.</aside>
+</section>
+</div>
+<div class="slide-frame"><section id="seti-shema" class="alt">
+<p class="eyebrow">Сетевые организации · схема подключения</p>
+<h2>Подключение мобильной СНЭ к ТП объекта</h2>
+<div style="display:flex;gap:64px">
+<div style="position:relative;width:1040px;height:580px;flex:none">
+<svg data-alt="decorative" style="position:absolute;left:0;top:0" width="1040" height="580" viewBox="0 0 1040 580">
+<line x1="200" y1="105" x2="280" y2="105" stroke="#B4410C" stroke-width="5" stroke-dasharray="10 8"/>
+<line x1="224" y1="85" x2="256" y2="125" stroke="#B4410C" stroke-width="6"/>
+<line x1="256" y1="85" x2="224" y2="125" stroke="#B4410C" stroke-width="6"/>
+<line x1="480" y1="105" x2="500" y2="105" stroke="#0F1F2C" stroke-width="5"/>
+<line x1="500" y1="105" x2="534" y2="78" stroke="#B4410C" stroke-width="5" stroke-linecap="round"/>
+<line x1="540" y1="105" x2="560" y2="105" stroke="#0F1F2C" stroke-width="5"/>
+<circle cx="500" cy="105" r="5" fill="#0F1F2C"/>
+<circle cx="540" cy="105" r="5" fill="#0F1F2C"/>
+<line x1="760" y1="105" x2="840" y2="105" stroke="#0F1F2C" stroke-width="5"/>
+<polygon points="840,105 822,95 822,115" fill="#0F1F2C"/>
+<line x1="660" y1="172" x2="660" y2="250" stroke="#0A7A55" stroke-width="6"/>
+<polygon points="660,172 648,194 672,194" fill="#0A7A55"/>
+<line x1="660" y1="350" x2="660" y2="420" stroke="#0A7A55" stroke-width="6" stroke-dasharray="12 8"/>
+</svg>
+<div class="node" style="left:0;top:40px;width:200px;height:130px"><p>Питающая сеть 6(10) кВ</p></div>
+<div class="node" style="left:280px;top:40px;width:200px;height:130px"><p>ТП 6(10)/0,4 кВ</p></div>
+<div class="node" style="left:560px;top:40px;width:200px;height:130px"><p>РУ-0,4 кВ ТП</p></div>
+<div class="node key" style="left:840px;top:40px;width:200px;height:130px"><p>Социально значимый потребитель</p></div>
+<p class="lbl-pin" style="left:150px;top:190px;width:180px;text-align:center;color:#B4410C;font-weight:600">авария</p>
+<p class="lbl-pin" style="left:410px;top:190px;width:220px;text-align:center;color:#B4410C;font-weight:600">видимый разрыв</p>
+<div class="node tight" style="left:500px;top:250px;width:320px;height:100px"><p>Пункт подключения РИСЭ 0,4 кВ</p></div>
+<p class="lbl-pin" style="left:684px;top:370px;color:#075E41;font-weight:600">кабели с разъёмами</p>
+<div class="node bess" style="left:440px;top:420px;width:440px;height:140px"><p style="font-weight:700">Мобильная СНЭ</p><p class="nsub">АКБ · сетеобразующий инвертор 0,4 кВ</p></div>
+<p class="lbl-pin" style="left:0;top:424px;white-space:normal;width:400px;color:#44525E">Больница, школа, котельная, водоканал питаются от мобильной СНЭ до восстановления сети</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:36px">
+<div class="step rise d1"><p class="badge">1</p><div><h3>Выезд</h3><p class="txt">Заряженная СНЭ выезжает к объекту; SOC и местоположение — у диспетчера</p></div></div>
+<div class="step rise d2"><p class="badge">2</p><div><h3>Подключение</h3><p class="txt">Ввод 0,4 кВ отключается от трансформатора с видимым разрывом, кабели — к пункту подключения РИСЭ</p></div></div>
+<div class="step rise d3"><p class="badge">3</p><div><h3>Питание</h3><p class="txt">Инвертор формирует сеть 0,4 кВ — объект работает без шума до восстановления сети</p></div></div>
+</div>
+</div>
+<div class="logo-badge"><img src="assets/9426e3e56a80a0612becac71f6dd5278.png" alt="Логотип ANTAGRUS" width="256" height="81"></div>
+<aside>Видимый разрыв между трансформатором и РУ-0,4 кВ исключает обратную трансформацию — подачу напряжения в сеть 6(10) кВ. Порядок подключения закрепляется в технологической карте сетевой организации; если на ТП нет пункта подключения РИСЭ, его предусматривают проектом. Инвертор должен поддерживать режим формирования сети (grid-forming) — это требование к поставщику.</aside>
+</section>
+</div>
+<div class="slide-frame"><section id="seti-shum">
+<p class="eyebrow">Требование низкого уровня шума</p>
+<h2>Источники шума мобильной СНЭ и как их снизить</h2>
+<table class="tbl">
+<tr><th style="width:420px">Источник шума</th><th>Решение</th></tr>
+<tr><td class="key">Двигатель шасси</td><td>При работе СНЭ заглушён: собственные нужды питаются от АКБ — в отличие от дизельной РИСЭ</td></tr>
+<tr><td class="key">Охлаждение АКБ и кузова</td><td>Малошумные вентиляторы и компрессоры, ночной режим с пониженными оборотами</td></tr>
+<tr><td class="key">Инвертор (PCS)</td><td>Исполнение с жидкостным охлаждением; воздухозаборы — на сторону, обращённую от окон</td></tr>
+<tr><td class="key">Стоянка у объекта</td><td>Место выбирается с учётом расстояния до окон палат, классов и жилья; уровень шума — в спецификации поставщика</td></tr>
+</table>
+<div style="flex:1"></div>
+<div class="callout rise d2"><p><span class="hl">Целевой показатель:</span> уровень звука у окон нормируемых помещений не выше ночного норматива — подтверждается акустическим расчётом и замерами при приёмке машины</p></div>
+<div class="logo-badge"><img src="assets/9426e3e56a80a0612becac71f6dd5278.png" alt="Логотип ANTAGRUS" width="256" height="81"></div>
+<aside>На базе в режиме ожидания мобильная СНЭ шумит только климат-контролем. У объекта двигатель шасси не работает, поэтому источник шума — только вентиляторы охлаждения.</aside>
+</section>
+</div>
+<div class="slide-frame"><section id="seti-sravnenie" class="alt">
+<p class="eyebrow">Сравнение резервных источников</p>
+<h2>Мобильная СНЭ и дизельная РИСЭ</h2>
+<table class="tbl">
+<tr><th style="width:330px">Критерий</th><th style="width:560px">Дизельная РИСЭ</th><th>Мобильная СНЭ</th></tr>
+<tr><td class="key">Шум у объекта</td><td>Постоянный шум двигателя при работе</td><td class="good">Только вентиляторы охлаждения, двигатель шасси заглушён</td></tr>
+<tr><td class="key">Ввод резерва</td><td>После подключения — пуск, прогрев, приём нагрузки</td><td class="good">Сразу после подключения: инвертор формирует сеть 0,4 кВ</td></tr>
+<tr><td class="key">Выбросы на месте</td><td>Выхлопные газы</td><td class="good">Нет</td></tr>
+<tr><td class="key">Топливо</td><td>Завоз и дозаправка ГСМ у объекта</td><td class="good">Заряд на базе; на месте — замена на заряженную машину</td></tr>
+<tr><td class="key">Длительность резерва</td><td>Ограничена топливом, продлевается дозаправкой</td><td>Ограничена ёмкостью: время ≈ ёмкость / нагрузка*</td></tr>
+<tr><td class="key">Вне аварий</td><td>Простаивает на базе</td><td class="good">Питание потребителей при плановых работах в сети, разгрузка ТП в часы пик</td></tr>
+</table>
+<p class="small" style="margin-top:24px">* Пример: 1 МВт·ч при нагрузке 200 кВт — около 5 ч без учёта рабочего окна SOC и потерь. Для длительных аварий — гибридная схема: СНЭ держит нагрузку без шума, а РИСЭ стоит в стороне от окон и подзаряжает СНЭ днём.</p>
+<div class="logo-badge"><img src="assets/9426e3e56a80a0612becac71f6dd5278.png" alt="Логотип ANTAGRUS" width="256" height="81"></div>
+</section>
+</div>
+<div class="slide-frame"><section id="proizv-ideya">
+<p class="eyebrow">Промышленные предприятия · принцип решения</p>
+<h2>Разделить нагрузку по характеру потребления</h2>
+<div class="cards cols-3">
+<div class="card warn rise d1">
+<p class="num" style="color:#B4410C">ОГРАНИЧЕНИЕ</p>
+<h3>Реконструкция центра питания</h3>
+<p class="txt">Часть трансформаторов и ячеек выведена в ремонт — допустимая мощность снижена, а потребность предприятия растёт.</p>
+</div>
+<div class="card rise d2">
+<p class="num">СЕТЬ · 24/7</p>
+<h3>Непрерывное производство</h3>
+<p class="txt">Остаётся на питании от сети круглосуточно — технологический процесс не меняется.</p>
+</div>
+<div class="card rise d3">
+<p class="num">СНЭ · ДНЁМ</p>
+<h3>Административные здания</h3>
+<p class="txt">Нагрузка рабочего дня покрывается СНЭ. Ночью, когда офисы пустуют, СНЭ заряжается в пределах свободной мощности.</p>
+</div>
+</div>
+<div style="flex:1"></div>
+<div class="callout rise d4"><p><span class="hl">Результат:</span> дневной максимум на вводах центра питания снижается на величину административной нагрузки — дефицит снят без ограничения производства</p></div>
+<div class="logo-badge"><img src="assets/9426e3e56a80a0612becac71f6dd5278.png" alt="Логотип ANTAGRUS" width="256" height="81"></div>
+</section>
+</div>
+<div class="slide-frame"><section id="proizv-grafik" class="alt">
+<p class="eyebrow">Условный пример · мощность на вводе ЦП</p>
+<h2>Суточный график: дефицит без СНЭ и с СНЭ</h2>
+<div style="display:flex;gap:32px">
+<div style="position:relative;width:1184px;height:600px;flex:none">
+<svg aria-label="Суточный график мощности на вводе центра питания: без СНЭ днём 8,2 МВт при допустимых 8,0 МВт; с СНЭ днём 7,1 МВт, ночью 7,85 МВт" style="position:absolute;left:80px;top:0" width="1104" height="560" viewBox="0 0 1104 560">
+<g stroke="#C9D3CE" stroke-width="1">
+<line x1="0" y1="0" x2="1104" y2="0"/><line x1="0" y1="280" x2="1104" y2="280"/><line x1="0" y1="420" x2="1104" y2="420"/><line x1="0" y1="560" x2="1104" y2="560"/>
+<line x1="368" y1="0" x2="368" y2="560" stroke-dasharray="4 6"/><line x1="782" y1="0" x2="782" y2="560" stroke-dasharray="4 6"/>
+</g>
+<rect x="368" y="84" width="414" height="56" fill="#B4410C" opacity="0.22"/>
+<path d="M0,392 H368 V84 H782 V392 H1104" fill="none" stroke="#7D8B96" stroke-width="5"/>
+<path d="M0,182 H368 V392 H782 V182 H1104" fill="none" stroke="#0A7A55" stroke-width="7"/>
+<line x1="0" y1="140" x2="1104" y2="140" stroke="#B4410C" stroke-width="4" stroke-dasharray="14 10"/>
+</svg>
+<p class="lbl-pin" style="left:0;top:-14px;width:64px;text-align:right">8,5</p>
+<p class="lbl-pin" style="left:0;top:126px;width:64px;text-align:right">8,0</p>
+<p class="lbl-pin" style="left:0;top:266px;width:64px;text-align:right">7,5</p>
+<p class="lbl-pin" style="left:0;top:406px;width:64px;text-align:right">7,0</p>
+<p class="lbl-pin" style="left:0;top:546px;width:64px;text-align:right">6,5</p>
+<p class="lbl-pin" style="left:50px;top:574px;width:60px;text-align:center">0</p>
+<p class="lbl-pin" style="left:418px;top:574px;width:60px;text-align:center">8</p>
+<p class="lbl-pin" style="left:832px;top:574px;width:60px;text-align:center">17</p>
+<p class="lbl-pin" style="left:1124px;top:574px;width:60px;text-align:center">24 ч</p>
+<p class="lbl-pin" style="left:96px;top:98px;color:#B4410C;font-weight:600">P доп = 8,0 МВт</p>
+<p class="lbl-pin" style="left:470px;top:42px;color:#B4410C;font-weight:600">дефицит 0,2 МВт</p>
+<p class="lbl-pin" style="left:96px;top:198px;color:#075E41;font-weight:600">заряд СНЭ +0,75 МВт</p>
+<p class="lbl-pin" style="left:520px;top:300px;color:#075E41;font-weight:600">разряд СНЭ 1,1 МВт</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;gap:16px;align-items:center"><div style="width:48px;height:0;border-top:5px dashed #B4410C;flex:none"></div><p class="small" style="color:#0F1F2C"><b>Допустимая мощность</b> ЦП на время реконструкции</p></div>
+<div style="display:flex;gap:16px;align-items:center"><div style="width:48px;height:6px;background:#7D8B96;flex:none"></div><p class="small" style="color:#0F1F2C"><b>Без СНЭ:</b> днём 8,2 МВт — выше допустимой</p></div>
+<div style="display:flex;gap:16px;align-items:center"><div style="width:48px;height:8px;background:#0A7A55;flex:none"></div><p class="small" style="color:#0F1F2C"><b>С СНЭ:</b> днём 7,1 МВт, ночью 7,85 МВт</p></div>
+<div style="flex:1"></div>
+<p class="small">Допущения: производство 7,1 МВт круглосуточно; административные здания 1,1 МВт с 8:00 до 17:00 (9,9 МВт·ч); заряд 15 ч; КПД цикла ≈ 0,88.</p>
+</div>
+</div>
+<div class="logo-badge"><img src="assets/9426e3e56a80a0612becac71f6dd5278.png" alt="Логотип ANTAGRUS" width="256" height="81"></div>
+<aside>Цифры условные и нужны только для иллюстрации принципа. Реальные значения берутся из почасовых графиков нагрузки за 12 месяцев на стадии предпроектного обследования.</aside>
+</section>
+</div>
+<div class="slide-frame"><section id="proizv-shema">
+<p class="eyebrow">Схема подключения и управление</p>
+<h2>Два варианта реализации</h2>
+<div class="cards cols-2">
+<div class="card rise d1">
+<p class="num">ВАРИАНТ А · РЕКОМЕНДУЕМЫЙ</p>
+<h3>Параллельная работа с сетью</h3>
+<p class="txt">СНЭ подключается к секции РУ 6(10) кВ. EMS измеряет переток на вводах ЦП и днём выдаёт мощность, равную нагрузке административных зданий, удерживая ввод не выше допустимой. Переключений у потребителей нет — соответствует режиму из ТЗ.</p>
+</div>
+<div class="card rise d2" style="border-top-color:#7D8B96">
+<p class="num" style="color:#5A6872">ВАРИАНТ Б</p>
+<h3>Островная работа выделенного фидера</h3>
+<p class="txt">Фидер административных зданий днём отделяется от сети, PCS формирует сеть и питает его. Вечером — синхронизация и перевод на сеть. Нужны дополнительные коммутации и блокировки.</p>
+</div>
+</div>
+<div style="flex:1"></div>
+<h3 style="font-size:28px">Ключевые элементы автоматики</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:16px">
+<p class="chip fade d2"><b>EMS</b> — ограничение перетока по вводу ЦП</p>
+<p class="chip fade d2"><b>ПА</b> — разгрузка и отключение СНЭ при аварии</p>
+<p class="chip fade d3"><b>РЗА</b> — учёт подпитки КЗ от PCS</p>
+<p class="chip fade d3"><b>АСКУЭ</b> — учёт заряда и разряда</p>
+</div>
+<div class="logo-badge"><img src="assets/9426e3e56a80a0612becac71f6dd5278.png" alt="Логотип ANTAGRUS" width="256" height="81"></div>
+</section>
+</div>
+<div class="slide-frame"><section id="proizv-energobalans" class="alt">
+<p class="eyebrow">Энергобаланс одного блока 11,79 МВт·ч</p>
+<h2>Сколько дневной нагрузки покрывает СНЭ</h2>
+<div style="display:flex;gap:56px">
+<table class="tbl roomy" style="width:1000px;flex:none">
+<tr><th>Нагрузка</th><th>Часы</th><th>Энергия</th><th>Доля ёмкости</th></tr>
+<tr><td class="key">0,8 МВт</td><td>9 ч</td><td>7,2 МВт·ч</td><td class="good">61% — с запасом</td></tr>
+<tr><td class="key">1,1 МВт</td><td>9 ч</td><td>9,9 МВт·ч</td><td class="good">84% — рабочий режим</td></tr>
+<tr><td class="key">1,2 МВт</td><td>9 ч</td><td>10,8 МВт·ч</td><td style="color:#B4410C">92% — на пределе окна SOC</td></tr>
+<tr><td class="key">2,0 МВт</td><td>9 ч</td><td>18,0 МВт·ч</td><td style="color:#B4410C">153% — второй блок или только пиковые часы</td></tr>
+<tr><td class="key">5,0 МВт</td><td>2,4 ч</td><td>11,8 МВт·ч</td><td>100% — срезание короткого пика</td></tr>
+</table>
+<div style="flex:1;display:flex;flex-direction:column;gap:28px">
+<h3 style="font-size:28px">Условия применимости</h3>
+<div class="step"><p class="badge">1</p><p class="txt">Ночью хватает свободной мощности на заряд: P производства + P заряда ≤ P доп</p></div>
+<div class="step"><p class="badge">2</p><p class="txt">Мощность PCS не ниже пика административной нагрузки — 5 МВт с запасом</p></div>
+<div class="step"><p class="badge">3</p><p class="txt">Баланс подтверждается на почасовых графиках нагрузки за 12 месяцев (ТЗ, разд. 8, п. 10)</p></div>
+</div>
+</div>
+<div class="logo-badge"><img src="assets/9426e3e56a80a0612becac71f6dd5278.png" alt="Логотип ANTAGRUS" width="256" height="81"></div>
+<aside>Энергия рассчитана как мощность, умноженная на часы. Доля — от номинальной ёмкости 11,79 МВт·ч без учёта рабочего окна SOC, деградации и потерь.</aside>
+</section>
+</div>
+<div class="slide-frame"><section id="pik-ideya" class="has-foot">
+<p class="eyebrow">После обновления лимитов · развитие решения</p>
+<h2>СНЭ остаётся на подстанции и работает на пики энергосистемы</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px">
+<div class="card rise d1" style="border-top-color:#7D8B96"><p class="num" style="color:#5A6872">СЕЙЧАС</p><h3>Реконструкция ЦП</h3><p class="txt">СНЭ закрывает дневной дефицит мощности: административная нагрузка — от СНЭ, производство — от сети.</p></div>
+<div class="card rise d2" style="border-top-color:#7D8B96"><p class="num" style="color:#5A6872">ЛИМИТЫ ОБНОВЛЕНЫ</p><h3>Дефицит снят</h3><p class="txt">Центр питания введён после реконструкции, допустимая мощность выросла — СНЭ больше не нужна для покрытия дефицита.</p></div>
+<div class="card rise d3"><p class="num">РАЗВИТИЕ</p><h3>Наращиваем АКБ</h3><p class="txt">Добавляем аккумуляторные блоки и выдаём накопленную мощность в сеть в пиковые часы энергосистемы.</p></div>
+</div>
+<div style="flex:1"></div>
+<h3 style="font-size:28px">Эффект</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">
+<p class="chip fade d2"><b>Предприятию</b> — меньше покупной мощности в часы пиковой нагрузки</p>
+<p class="chip fade d3"><b>Сетевой организации</b> — разгрузка ЦП и линий в часы максимума</p>
+<p class="chip fade d4"><b>Энергосистеме</b> — дополнительный ресурс в пиковые часы</p>
+</div>
+<p class="source">Выдача мощности во внешнюю сеть — по техническим условиям и согласованию с сетевой организацией и Системным оператором</p>
+<div class="logo-badge"><img src="assets/9426e3e56a80a0612becac71f6dd5278.png" alt="Логотип ANTAGRUS" width="256" height="81"></div>
+<aside>Оборудование, площадка и присоединение уже построены для первого этапа. Расширение использует ту же точку присоединения, систему управления и диспетчеризацию — это дешевле и быстрее нового объекта. Договорная схема выдачи в сеть определяется отдельно.</aside>
+</section>
+</div>
+<div class="slide-frame"><section id="pik-rasshirenie" class="alt">
+<p class="eyebrow">Техническое решение · расширение АКБ</p>
+<h2>Как наращиваются ёмкость и мощность</h2>
+<table class="tbl">
+<tr><th style="width:280px">Вариант</th><th style="width:420px">Что добавляется</th><th style="width:470px">Параметры</th><th>Что проверить</th></tr>
+<tr><td class="key">Базовый по ТЗ</td><td>—</td><td>5 МВт / 11,79 МВт·ч, ≈ 2,4 ч</td><td>—</td></tr>
+<tr><td class="key">А · ёмкость ×2</td><td>Аккумуляторные контейнеры на существующие PCS</td><td class="good">5 МВт / 23,58 МВт·ч, ≈ 4,7 ч</td><td>Допустимость подключения по DC у PCS, площадка, пожарные разрывы</td></tr>
+<tr><td class="key">Б · мощность и ёмкость ×2</td><td>Второй блок: АКБ, PCS, трансформатор</td><td class="good">10 МВт / 23,58 МВт·ч, ≈ 2,4 ч</td><td>Ячейка и токи КЗ, пропускная способность ЦП, ТУ на выдачу мощности</td></tr>
+</table>
+<div style="flex:1"></div>
+<h3 style="font-size:28px">Заложить в рабочую документацию сейчас</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:16px">
+<p class="chip fade d1"><b>Площадка</b> — резерв места и фундаментов</p>
+<p class="chip fade d2"><b>Присоединение</b> — резервная ячейка и кабельные трассы</p>
+<p class="chip fade d3"><b>EMS и учёт</b> — масштабирование и учёт выдачи</p>
+<p class="chip fade d4"><b>Пожарка</b> — разрывы под полный объём</p>
+</div>
+<div class="logo-badge"><img src="assets/9426e3e56a80a0612becac71f6dd5278.png" alt="Логотип ANTAGRUS" width="256" height="81"></div>
+<aside>Длительность рассчитана как энергоёмкость, делённая на мощность, без учёта рабочего окна SOC и потерь. Перспективное развитие объекта учитывается в предпроектном обследовании (ТЗ, разд. 3, п. 27).</aside>
+</section>
+</div>
+<div class="slide-frame"><section id="pik-grafik">
+<p class="eyebrow">Условный пример · вариант А, 5 МВт / 23,58 МВт·ч</p>
+<h2>Суточный цикл: заряд ночью, выдача в пик</h2>
+<div style="display:flex;gap:32px">
+<div style="position:relative;width:1184px;height:580px;flex:none">
+<svg aria-label="Суточный график мощности СНЭ: заряд около 2,8 МВт с 23 до 7 часов, разряд 5 МВт с 17 до 21 часа" style="position:absolute;left:80px;top:0" width="1104" height="520" viewBox="0 0 1104 520">
+<rect x="782" y="10" width="184" height="500" fill="#F2B134" opacity="0.22"/>
+<g stroke="#C9D3CE" stroke-width="1">
+<line x1="0" y1="10" x2="1104" y2="10"/><line x1="0" y1="110" x2="1104" y2="110"/><line x1="0" y1="210" x2="1104" y2="210"/><line x1="0" y1="410" x2="1104" y2="410"/><line x1="0" y1="510" x2="1104" y2="510"/>
+</g>
+<g fill="#8DA4B8">
+<rect x="6" y="310" width="34" height="142"/><rect x="52" y="310" width="34" height="142"/><rect x="98" y="310" width="34" height="142"/><rect x="144" y="310" width="34" height="142"/><rect x="190" y="310" width="34" height="142"/><rect x="236" y="310" width="34" height="142"/><rect x="282" y="310" width="34" height="142"/><rect x="1064" y="310" width="34" height="142"/>
+</g>
+<g fill="#0A7A55">
+<rect x="788" y="60" width="34" height="250"/><rect x="834" y="60" width="34" height="250"/><rect x="880" y="60" width="34" height="250"/><rect x="926" y="60" width="34" height="250"/>
+</g>
+<line x1="0" y1="310" x2="1104" y2="310" stroke="#0F1F2C" stroke-width="3"/>
+</svg>
+<p class="lbl-pin" style="left:0;top:-4px;width:64px;text-align:right">+6</p>
+<p class="lbl-pin" style="left:0;top:96px;width:64px;text-align:right">+4</p>
+<p class="lbl-pin" style="left:0;top:196px;width:64px;text-align:right">+2</p>
+<p class="lbl-pin" style="left:0;top:296px;width:64px;text-align:right">0</p>
+<p class="lbl-pin" style="left:0;top:396px;width:64px;text-align:right">−2</p>
+<p class="lbl-pin" style="left:0;top:496px;width:64px;text-align:right">−4</p>
+<p class="lbl-pin" style="left:50px;top:536px;width:60px;text-align:center">0</p>
+<p class="lbl-pin" style="left:326px;top:536px;width:60px;text-align:center">6</p>
+<p class="lbl-pin" style="left:602px;top:536px;width:60px;text-align:center">12</p>
+<p class="lbl-pin" style="left:878px;top:536px;width:60px;text-align:center">18</p>
+<p class="lbl-pin" style="left:1124px;top:536px;width:60px;text-align:center">24 ч</p>
+<p class="lbl-pin" style="left:560px;top:24px;color:#075E41;font-weight:600">разряд 5 МВт × 4 ч</p>
+<p class="lbl-pin" style="left:96px;top:466px;color:#3E5568;font-weight:600">заряд ≈ 2,8 МВт × 8 ч</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:28px">
+<div class="legend-line"><div style="width:40px;height:28px;background:#0A7A55;flex:none"></div><p class="small" style="color:#0F1F2C"><b>Разряд</b> — выдача в сеть в пиковые часы</p></div>
+<div class="legend-line"><div style="width:40px;height:28px;background:#8DA4B8;flex:none"></div><p class="small" style="color:#0F1F2C"><b>Заряд</b> ночью в пределах обновлённого лимита</p></div>
+<div class="legend-line"><div style="width:40px;height:28px;background:#F2B134;opacity:0.5;flex:none"></div><p class="small" style="color:#0F1F2C"><b>Пиковые часы</b> — здесь условно 17–21 ч</p></div>
+<div style="flex:1"></div>
+<p class="small">Допущения: разряд 20 МВт·ч (85% ёмкости), КПД цикла ≈ 0,88. Часы пиковой нагрузки берутся для региона; режим задаёт диспетчер через EMS.</p>
+</div>
+</div>
+<div class="logo-badge"><img src="assets/9426e3e56a80a0612becac71f6dd5278.png" alt="Логотип ANTAGRUS" width="256" height="81"></div>
+<aside>Мощность в МВт: плюс — выдача, минус — заряд. Цифры условные. Фактические пиковые часы и разрешённая мощность выдачи уточняются по региону и техническим условиям.</aside>
+</section>
+</div>
+<div class="slide-frame"><section id="sh-silovaya">
+<p class="eyebrow">Структурная схема · силовая часть</p>
+<h2>Состав СНЭ от ячейки 6(10) кВ до аккумуляторов</h2>
+<div style="position:relative;width:1664px;height:640px">
+<svg data-alt="decorative" style="position:absolute;left:0;top:0" width="1664" height="640" viewBox="0 0 1664 640">
+<rect x="300" y="110" width="1362" height="528" rx="16" fill="none" stroke="#0A7A55" stroke-width="3" stroke-dasharray="12 10"/>
+<g stroke="#0F1F2C" stroke-width="5">
+<line x1="240" y1="270" x2="336" y2="270"/>
+<line x1="586" y1="270" x2="666" y2="270"/>
+<line x1="916" y1="270" x2="996" y2="270"/>
+<line x1="1246" y1="270" x2="1326" y2="270"/>
+<line x1="461" y1="360" x2="461" y2="490"/>
+</g>
+<g stroke="#44525E" stroke-width="3">
+<line x1="461" y1="440" x2="1495" y2="440"/>
+<line x1="791" y1="440" x2="791" y2="490"/>
+<line x1="1121" y1="440" x2="1121" y2="490"/>
+<line x1="1495" y1="440" x2="1495" y2="490"/>
+</g>
+</svg>
+<p class="lbl-pin" style="left:320px;top:124px;color:#075E41;font-weight:600">Граница поставки СНЭ — уточняется по результатам ППО</p>
+<div class="node" style="left:0;top:180px;width:240px;height:180px"><p class="nt">РУ 6(10) кВ объекта</p><p class="nsub">ячейка СНЭ, РЗА</p></div>
+<p class="lbl-pin" style="left:0;top:390px;width:260px;white-space:normal;color:#44525E">Выключатель, ТТ, ТН, ОПН; одна точка присоединения (ТЗ, п. 1.3)</p>
+<div class="node" style="left:336px;top:180px;width:250px;height:180px"><p class="nt">КРУ СНЭ 6(10) кВ</p><p class="nsub">ввод, защиты, учёт</p></div>
+<div class="node" style="left:666px;top:180px;width:250px;height:180px"><p class="nt">Трансформатор</p><p class="nsub">6(10) кВ / НН PCS</p></div>
+<p class="lbl-pin" style="left:932px;top:226px;width:48px;text-align:center;color:#44525E">AC</p>
+<div class="node bess" style="left:996px;top:180px;width:250px;height:180px"><p class="nt">PCS</p><p class="nsub">AC/DC, формирует сеть</p></div>
+<p class="lbl-pin" style="left:1262px;top:226px;width:48px;text-align:center;color:#44525E">DC</p>
+<div class="node bess" style="left:1326px;top:180px;width:330px;height:180px"><p class="nt">АКБ-кластеры 1…N</p><p class="nsub">стойки, BMS, DC-защита</p></div>
+<p class="lbl-pin" style="left:476px;top:400px;color:#44525E">собственные нужды 0,4 кВ</p>
+<div class="node tight" style="left:336px;top:490px;width:250px;height:130px"><p class="nt">ТСН и ЩСН 0,4 кВ</p><p class="nsub">с резервом</p></div>
+<div class="node tight" style="left:666px;top:490px;width:250px;height:130px"><p class="nt">UPS / СОПТ</p><p class="nsub">управление, связь, защиты</p></div>
+<div class="node tight" style="left:996px;top:490px;width:250px;height:130px"><p class="nt">TMS</p><p class="nsub">охлаждение PCS и АКБ</p></div>
+<div class="node tight" style="left:1326px;top:490px;width:330px;height:130px"><p class="nt">FSS и СТСБ</p><p class="nsub">пожаротушение, газоанализ, видео, СКУД</p></div>
+</div>
+<div class="logo-badge"><img src="assets/9426e3e56a80a0612becac71f6dd5278.png" alt="Логотип ANTAGRUS" width="256" height="81"></div>
+<aside>Состав и граница поставки — по ТЗ: аккумуляторная часть, PCS, силовой трансформатор и коммутационное оборудование, BMS, EMS/HMI, терморегулирование, пожарная безопасность, вспомогательное электропитание. Количество единиц оборудования уточняется по документации изготовителя.</aside>
+</section>
+</div>
+<div class="slide-frame"><section id="sh-dispetch" class="has-foot">
+<p class="eyebrow">Структурная схема · диспетчеризация</p>
+<h2>Три уровня управления СНЭ</h2>
+<div style="position:relative;width:1664px;height:620px">
+<div class="lane" style="left:0;top:0;width:1664px;height:175px"><p>Уровень ДП</p></div>
+<div class="lane" style="left:0;top:190px;width:1664px;height:170px"><p>Уровень станции</p></div>
+<div class="lane" style="left:0;top:400px;width:1664px;height:220px"><p>Полевой уровень</p></div>
+<svg data-alt="decorative" style="position:absolute;left:0;top:0" width="1664" height="620" viewBox="0 0 1664 620">
+<g stroke="#0A7A55" stroke-width="4">
+<line x1="395" y1="152" x2="395" y2="205"/>
+<line x1="755" y1="152" x2="755" y2="205"/>
+<line x1="1095" y1="152" x2="1095" y2="205"/>
+<line x1="1460" y1="152" x2="1460" y2="205"/>
+<line x1="560" y1="270" x2="590" y2="270"/>
+</g>
+<g stroke="#0F1F2C" stroke-width="3">
+<line x1="395" y1="335" x2="395" y2="380"/>
+<line x1="755" y1="335" x2="755" y2="380"/>
+<line x1="1095" y1="335" x2="1095" y2="380"/>
+<line x1="1460" y1="335" x2="1460" y2="380"/>
+<line x1="350" y1="425" x2="350" y2="380"/>
+<line x1="580" y1="425" x2="580" y2="380"/>
+<line x1="810" y1="425" x2="810" y2="380"/>
+<line x1="1040" y1="425" x2="1040" y2="380"/>
+<line x1="1270" y1="425" x2="1270" y2="380"/>
+<line x1="1520" y1="425" x2="1520" y2="380"/>
+</g>
+<line x1="230" y1="380" x2="1664" y2="380" stroke="#0F1F2C" stroke-width="7"/>
+</svg>
+<p class="lbl-pin" style="left:16px;top:366px;font-weight:600;color:#0F1F2C">ЛВС СНЭ</p>
+<p class="lbl-pin" style="left:405px;top:164px;color:#075E41;font-weight:600">ВОЛС + резерв</p>
+<div class="node tight" style="left:230px;top:22px;width:330px;height:130px"><p class="nt">ДП сетевой организации</p><p class="nsub">МЭК 60870-5-104</p></div>
+<div class="node tight" style="left:590px;top:22px;width:330px;height:130px"><p class="nt">SCADA предприятия</p><p class="nsub">АРМ оператора, архив</p></div>
+<div class="node tight" style="left:950px;top:22px;width:290px;height:130px"><p class="nt">АИИС КУЭ</p><p class="nsub">коммерческий учёт</p></div>
+<div class="node tight" style="left:1270px;top:22px;width:380px;height:130px"><p class="nt">Пожарный пост, охрана</p><p class="nsub">сигналы FSS и СТСБ</p></div>
+<div class="node tight key" style="left:230px;top:205px;width:330px;height:130px"><p class="nt">Шлюз телемеханики</p><p>МЭК 104, межсетевой экран</p></div>
+<div class="node tight key" style="left:590px;top:205px;width:330px;height:130px"><p class="nt">PPC / EMS + HMI</p><p>режимы, уставки P/Q, графики</p></div>
+<div class="node tight" style="left:950px;top:205px;width:290px;height:130px"><p class="nt">УСПД</p><p class="nsub">сбор данных учёта</p></div>
+<div class="node tight" style="left:1270px;top:205px;width:380px;height:130px"><p class="nt">Контроллер FSS</p><p class="nsub">пожарная автоматика</p></div>
+<div class="node tight bess" style="left:240px;top:425px;width:220px;height:180px"><p class="nt">BMS</p><p class="nsub">U, I, t°, SOC, SOH</p></div>
+<div class="node tight bess" style="left:470px;top:425px;width:220px;height:180px"><p class="nt">PCS</p><p class="nsub">P, Q, f, режимы</p></div>
+<div class="node tight" style="left:700px;top:425px;width:220px;height:180px"><p class="nt">Терминалы РЗА</p><p class="nsub">МЭК 61850, GOOSE</p></div>
+<div class="node tight" style="left:930px;top:425px;width:220px;height:180px"><p class="nt">TMS</p><p class="nsub">Modbus TCP</p></div>
+<div class="node tight" style="left:1160px;top:425px;width:220px;height:180px"><p class="nt">Счётчики</p><p class="nsub">заряд, разряд, СН</p></div>
+<div class="node tight" style="left:1390px;top:425px;width:260px;height:180px"><p class="nt">Датчики FSS, камеры</p><p class="nsub">СТСБ</p></div>
+</div>
+<p class="source">Протоколы и архитектура уточняются по требованиям владельца к АСУ ТП и информационной безопасности (ТЗ, разд. 3, п. 15; разд. 8, п. 15)</p>
+<div class="logo-badge"><img src="assets/9426e3e56a80a0612becac71f6dd5278.png" alt="Логотип ANTAGRUS" width="256" height="81"></div>
+<aside>Зелёные линии — внешние каналы связи: основной по ВОЛС и резервный. Тёмная шина — локальная сеть СНЭ, кольцо Ethernet. PPC/EMS — единая точка управления: она принимает команды диспетчера и раздаёт уставки PCS, получает данные BMS, TMS, РЗА и учёта.</aside>
+</section>
+</div>
+<div class="slide-frame"><section id="sh-signaly" class="alt">
+<p class="eyebrow">Полная диспетчеризация</p>
+<h2>Сигналы и команды между СНЭ и диспетчером</h2>
+<div class="cards cols-3" style="flex:1">
+<div class="card rise d1"><h3>Телеизмерения</h3>
+<ul>
+<li>P, Q, U, I, f на присоединении</li>
+<li>SOC, SOH, доступная энергия и мощность заряда и разряда</li>
+<li>Температура АКБ и PCS</li>
+<li>Потребление собственных нужд</li>
+<li>Переток на вводах ЦП (сценарий 2)</li>
+</ul></div>
+<div class="card rise d2"><h3>Телесигнализация</h3>
+<ul>
+<li>Положение выключателей и разъединителей</li>
+<li>Режим: заряд, разряд, ожидание, островной</li>
+<li>Готовность к островному режиму</li>
+<li>Срабатывание РЗА и ПА, аварии BMS, PCS, TMS</li>
+<li>Пожарная тревога, пуск FSS</li>
+</ul></div>
+<div class="card rise d3"><h3>Телеуправление</h3>
+<ul>
+<li>Пуск, останов, выбор режима</li>
+<li>Уставки P и Q, график заряда и разряда</li>
+<li>Предел перетока по вводу ЦП</li>
+<li>Разрешение островного режима, резерв SOC</li>
+<li>Команды ПА: разгрузка, отключение</li>
+</ul></div>
+</div>
+<div class="callout rise d4" style="margin-top:32px"><p><span class="hl">Протоколы:</span> МЭК 60870-5-104 — на диспетчерский пункт; МЭК 61850 (MMS, GOOSE) — РЗА и PCS; Modbus TCP — BMS и TMS. Мобильные СНЭ передают SOC, режим и координаты ГЛОНАСС по LTE. Все сигналы архивируются в EMS и SCADA.</p></div>
+<div class="logo-badge"><img src="assets/9426e3e56a80a0612becac71f6dd5278.png" alt="Логотип ANTAGRUS" width="256" height="81"></div>
+<aside>Перечень точек измерения, сигналов и команд — обязательный блок отчёта по ТЗ (разд. 7, п. 8): P, Q, U, I, SOC, SOH, режимы заряда и разряда, аварии и состояния выключателей. Полный перечень сигналов формируется в разделе АСУ ТП рабочей документации.</aside>
+</section>
+</div>
+<div class="slide-frame"><section id="sh-seti-algoritm">
+<p class="eyebrow">Сетевые организации · алгоритм работы мобильной СНЭ</p>
+<h2>От аварии до возврата на сеть</h2>
+<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:20px;flex:1">
+<div class="flowcard rise d1"><p class="num">1</p><h3>Авария</h3><p class="txt">РЗА отключает линию, диспетчер видит обесточенный социальный объект</p><div style="flex:1"></div><p class="who">РЗА, диспетчер</p></div>
+<div class="flowcard rise d1"><p class="num">2</p><h3>Выезд</h3><p class="txt">Диспетчер направляет ближайшую заряженную СНЭ — по SOC и местоположению</p><div style="flex:1"></div><p class="who">Диспетчер</p></div>
+<div class="flowcard rise d2"><p class="num">3</p><h3>Видимый разрыв</h3><p class="txt">Бригада отключает ввод 0,4 кВ от трансформатора и заземляет корпус СНЭ</p><div style="flex:1"></div><p class="who">Бригада</p></div>
+<div class="flowcard rise d2"><p class="num">4</p><h3>Пуск</h3><p class="txt">Кабели — к пункту подключения РИСЭ, инвертор формирует сеть, нагрузка включается по очереди</p><div style="flex:1"></div><p class="who">Бригада, PCS</p></div>
+<div class="flowcard rise d3"><p class="num">5</p><h3>Работа</h3><p class="txt">SOC, мощность и оставшееся время — у диспетчера; при необходимости — замена машины</p><div style="flex:1"></div><p class="who">EMS, диспетчер</p></div>
+<div class="flowcard rise d3"><p class="num">6</p><h3>Возврат</h3><p class="txt">Сеть восстановлена: нагрузка переводится на сеть, СНЭ отключается и едет на заряд</p><div style="flex:1"></div><p class="who">Бригада, диспетчер</p></div>
+</div>
+<div class="callout rise d4" style="margin-top:32px"><p><span class="hl">Диспетчер видит каждую мобильную СНЭ:</span> местоположение по ГЛОНАСС, SOC, мощность и оставшееся время работы — по LTE с резервным каналом. Замену можно направить заранее, до глубокого разряда.</p></div>
+<div class="logo-badge"><img src="assets/9426e3e56a80a0612becac71f6dd5278.png" alt="Логотип ANTAGRUS" width="256" height="81"></div>
+<aside>Перевод нагрузки обратно на сеть идёт с кратковременным перерывом или без него — если в пункте подключения есть устройство синхронизации. Порядок действий бригады закрепляется в технологической карте сетевой организации.</aside>
+</section>
+</div>
+<div class="slide-frame"><section id="sh-proizv-kontur" class="alt">
+<p class="eyebrow">Промышленные предприятия · контур регулирования</p>
+<h2>Как EMS удерживает мощность на вводе ЦП</h2>
+<div style="display:flex;gap:56px">
+<div style="position:relative;width:1020px;height:600px;flex:none">
+<svg data-alt="decorative" style="position:absolute;left:0;top:0" width="1020" height="600" viewBox="0 0 1020 600">
+<g stroke="#0F1F2C" stroke-width="5">
+<line x1="500" y1="110" x2="500" y2="230"/>
+<line x1="140" y1="230" x2="140" y2="330"/>
+<line x1="480" y1="230" x2="480" y2="330"/>
+<line x1="780" y1="230" x2="780" y2="330"/>
+</g>
+<line x1="40" y1="230" x2="1000" y2="230" stroke="#0F1F2C" stroke-width="9"/>
+<circle cx="500" cy="150" r="12" fill="#F3F5F1" stroke="#0A7A55" stroke-width="5"/>
+<path d="M512,150 H640 V55 H720" fill="none" stroke="#0A7A55" stroke-width="4" stroke-dasharray="10 8"/>
+<line x1="940" y1="110" x2="940" y2="330" stroke="#0A7A55" stroke-width="4" stroke-dasharray="10 8"/>
+<polygon points="940,330 930,312 950,312" fill="#0A7A55"/>
+<polygon points="720,55 702,45 702,65" fill="#0A7A55"/>
+<line x1="0" y1="540" x2="60" y2="540" stroke="#0F1F2C" stroke-width="5"/>
+<line x1="360" y1="540" x2="420" y2="540" stroke="#0A7A55" stroke-width="4" stroke-dasharray="10 8"/>
+</svg>
+<div class="node key" style="left:340px;top:0;width:320px;height:110px"><p class="nt">ЦП на реконструкции</p><p>предел P доп</p></div>
+<div class="node bess" style="left:720px;top:0;width:300px;height:110px"><p class="nt">EMS / PPC</p></div>
+<p class="lbl-pin" style="left:520px;top:162px;color:#075E41;font-weight:600">P ввода</p>
+<p class="lbl-pin" style="left:40px;top:186px;color:#0F1F2C;font-weight:600">РУ 6(10) кВ предприятия</p>
+<p class="lbl-pin" style="left:800px;top:262px;color:#075E41;font-weight:600">уставка P</p>
+<div class="node" style="left:0;top:330px;width:280px;height:160px"><p class="nt">Непрерывное производство</p><p class="nsub">24/7 — от сети</p></div>
+<div class="node" style="left:340px;top:330px;width:280px;height:160px"><p class="nt">Адм. здания</p><p class="nsub">днём — от СНЭ</p></div>
+<div class="node bess" style="left:680px;top:330px;width:340px;height:160px"><p class="nt">СНЭ</p><p class="nsub">КРУ, трансформатор, PCS, АКБ</p></div>
+<p class="lbl-pin" style="left:76px;top:526px;color:#44525E">силовая связь</p>
+<p class="lbl-pin" style="left:436px;top:526px;color:#44525E">измерение и управление</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:32px">
+<h3 style="font-size:28px">Логика EMS</h3>
+<div class="step"><p class="badge">1</p><p class="txt">Днём СНЭ разряжается так, чтобы P ввода ≤ P доп — фактически покрывает нагрузку административных зданий</p></div>
+<div class="step"><p class="badge">2</p><p class="txt">Ночью заряд мощностью не выше P доп − P ввода</p></div>
+<div class="step"><p class="badge">3</p><p class="txt">Неснижаемый резерв SOC и ограничения от ПА</p></div>
+<div class="step"><p class="badge">4</p><p class="txt">P доп и график задаёт диспетчер предприятия через SCADA</p></div>
+</div>
+</div>
+<div class="logo-badge"><img src="assets/9426e3e56a80a0612becac71f6dd5278.png" alt="Логотип ANTAGRUS" width="256" height="81"></div>
+<aside>Измерение мощности на вводах центра питания — через ТТ и ТН ввода и измерительный прибор с передачей в EMS. Канал измерения резервируется: при его потере EMS переходит на безопасный режим по заданному графику.</aside>
+</section>
+</div>
+<div class="slide-frame"><section id="integraciya">
+<p class="eyebrow">Общее для обоих сценариев</p>
+<h2>Что прорабатывается в ППО и рабочей документации</h2>
+<div class="cards cols-3" style="flex:1">
+<div class="card rise d1"><h3>Балансы, режимы, ТКЗ</h3><p class="txt">Режимы заряда и разряда, вклад PCS в ток КЗ, проверка отключающей способности (ГОСТ Р 52735-2007, ГОСТ Р 58092.3.1-2020)</p></div>
+<div class="card rise d1"><h3>РЗА и ПА</h3><p class="txt">Взаимодействие с АВР, АЧР/ЧАПВ, ограничения заряда и разряда, блокировки, команды автоматики</p></div>
+<div class="card rise d2"><h3>АСУ ТП и связь</h3><p class="txt">Интеграция EMS со SCADA по IEC 61850 или Modbus TCP/IP, ВОЛС, резервирование каналов, информационная безопасность</p></div>
+<div class="card rise d2"><h3>АСКУЭ</h3><p class="txt">Отдельный учёт заряда, разряда, собственных нужд и потерь; требования к ТТ, ТН и счётчикам</p></div>
+<div class="card rise d3"><h3>Пожарная безопасность</h3><p class="txt">FSS СНЭ, разрывы, подъезды пожарной техники (ГОСТ Р 58092.5.1-2025, СП 484/485/486.1311500.2020)</p></div>
+<div class="card rise d3"><h3>Площадка и ПОС</h3><p class="txt">Фундаменты, кабельные трассы, доставка и монтаж в условиях действующего объекта</p></div>
+</div>
+<div class="logo-badge"><img src="assets/9426e3e56a80a0612becac71f6dd5278.png" alt="Логотип ANTAGRUS" width="256" height="81"></div>
+<aside>Состав соответствует 15 разделам рабочей документации из ТЗ: балансы и режимы, ТКЗ, электротехнические и строительные решения, кабельное хозяйство, связь, РЗА, ПА, АСКУЭ, АСУ ТП, заземление и молниезащита, пожарная безопасность, СТСБ, ПОС, сметы.</aside>
+</section>
+</div>
+<div class="slide-frame"><section id="etapy" class="alt">
+<p class="eyebrow">Порядок работ по ТЗ</p>
+<h2>От обследования до рабочей документации</h2>
+<div style="display:flex;gap:32px;align-items:stretch">
+<div class="card rise d1" style="flex:1">
+<p class="num">ЭТАП 1 · 55 ДНЕЙ</p>
+<h3>Предпроектное обследование</h3>
+<p class="txt">Один выезд, анализ схемы, нагрузок и оборудования. Выбор 6 или 10 кВ, точки и схемы присоединения. Итог — отчёт с одним из выводов: подключение возможно, возможно при условиях, не рекомендуется.</p>
+</div>
+<div class="card rise d2" style="flex:1">
+<p class="num">ЭТАП 2 · 110 ДНЕЙ</p>
+<h3>Рабочая документация</h3>
+<p class="txt">15 разделов РД для выбранного решения — от балансов и ТКЗ до ПОС и смет. Нормоконтроль по ГОСТ 21.002-2014, оформление по ГОСТ Р 21.101-2026.</p>
+</div>
+<div class="card rise d3" style="flex:1;border-top-color:#7D8B96">
+<p class="num" style="color:#5A6872">ДАЛЕЕ</p>
+<h3>Реализация</h3>
+<p class="txt">Закупка оборудования, строительно-монтажные и пусконаладочные работы, ввод СНЭ в эксплуатацию — за рамками договора.</p>
+</div>
+</div>
+<div style="flex:1"></div>
+<p class="small">Сроки — в календарных днях: этап 1 — с даты договора и передачи исходных данных, этап 2 — с утверждения отчёта и передачи документации на оборудование. Гарантия на работы — 36 месяцев.</p>
+<div class="logo-badge"><img src="assets/9426e3e56a80a0612becac71f6dd5278.png" alt="Логотип ANTAGRUS" width="256" height="81"></div>
+</section>
+</div>
+<div class="slide-frame"><section id="itog">
+<p class="eyebrow">Итог</p>
+<h2>Что даёт СНЭ и что нужно для старта</h2>
+<div style="display:flex;gap:56px;flex:1">
+<div style="flex:1;display:flex;flex-direction:column;gap:40px;justify-content:center">
+<div class="rise d1" style="border-left:6px solid #0A7A55;padding-left:32px"><h3 style="font-size:36px">Сетевым организациям</h3><p>Мобильная СНЭ на колёсной базе — бесшумный резерв без выбросов у больниц, школ и котельных вместо дизельной РИСЭ.</p></div>
+<div class="rise d2" style="border-left:6px solid #0A7A55;padding-left:32px"><h3 style="font-size:36px">Промышленным предприятиям</h3><p>Дефицит мощности на время реконструкции ЦП снимается переносом дневной административной нагрузки на СНЭ — производство остаётся на сети.</p></div>
+<div class="rise d3" style="border-left:6px solid #0A7A55;padding-left:32px"><h3 style="font-size:36px">После обновления лимитов</h3><p>Расширение АКБ на подстанции и выдача мощности в сеть в пиковые часы.</p></div>
+</div>
+<div class="rise d4" style="width:720px;flex:none;background:#0F1F2C;border-radius:16px;padding:48px;box-sizing:border-box">
+<p class="eyebrow" style="color:#F2B134">Следующий шаг — ППО</p>
+<h3 style="font-size:32px;color:#F3F5F1;margin-bottom:24px">Исходные данные от заказчика</h3>
+<ul style="margin:0;padding-left:28px">
+<li style="font-size:26px;line-height:1.4;color:#D5E0E7;margin-bottom:14px"><b style="color:#F3F5F1">Графики нагрузок</b> — почасовые, не менее 12 месяцев</li>
+<li style="font-size:26px;line-height:1.4;color:#D5E0E7;margin-bottom:14px"><b style="color:#F3F5F1">Схемы и ТУ</b>, разрешённая мощность</li>
+<li style="font-size:26px;line-height:1.4;color:#D5E0E7;margin-bottom:14px"><b style="color:#F3F5F1">Критичные нагрузки</b>, категории надёжности, ТП социальных объектов</li>
+<li style="font-size:26px;line-height:1.4;color:#D5E0E7;margin-bottom:14px"><b style="color:#F3F5F1">План реконструкции ЦП</b> по этапам</li>
+<li style="font-size:26px;line-height:1.4;color:#D5E0E7;margin-bottom:14px"><b style="color:#F3F5F1">Ограничения владельца:</b> шум, разрывы, площадки</li>
+<li style="font-size:26px;line-height:1.4;color:#D5E0E7"><b style="color:#F3F5F1">РЗА, ПА, АСУ ТП, учёт:</b> уставки, архитектура SCADA</li>
+</ul>
+</div>
+</div>
+<div class="logo-badge"><img src="assets/9426e3e56a80a0612becac71f6dd5278.png" alt="Логотип ANTAGRUS" width="256" height="81"></div>
+<aside>Предпроектное обследование определяет класс напряжения, точку и схему присоединения и подтверждает энергобаланс на фактических графиках нагрузки. Полный перечень исходных данных — 26 групп в разделе 8 ТЗ.</aside>
+</section>
+</div>
+<script>
+const fit = () => document.documentElement.style.setProperty('--z', Math.min(1, document.documentElement.clientWidth / 1920));
+addEventListener('resize', fit); fit();
+</script>
+</body></html>

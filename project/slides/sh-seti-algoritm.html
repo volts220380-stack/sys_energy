@@ -1,0 +1,15 @@
+<section id="sh-seti-algoritm">
+<p class="eyebrow">Сетевые организации · алгоритм работы мобильной СНЭ</p>
+<h2>От аварии до возврата на сеть</h2>
+<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:20px;flex:1">
+<div class="flowcard rise d1"><p class="num">1</p><h3>Авария</h3><p class="txt">РЗА отключает линию, диспетчер видит обесточенный социальный объект</p><div style="flex:1"></div><p class="who">РЗА, диспетчер</p></div>
+<div class="flowcard rise d1"><p class="num">2</p><h3>Выезд</h3><p class="txt">Диспетчер направляет ближайшую заряженную СНЭ — по SOC и местоположению</p><div style="flex:1"></div><p class="who">Диспетчер</p></div>
+<div class="flowcard rise d2"><p class="num">3</p><h3>Видимый разрыв</h3><p class="txt">Бригада отключает ввод 0,4 кВ от трансформатора и заземляет корпус СНЭ</p><div style="flex:1"></div><p class="who">Бригада</p></div>
+<div class="flowcard rise d2"><p class="num">4</p><h3>Пуск</h3><p class="txt">Кабели — к пункту подключения РИСЭ, инвертор формирует сеть, нагрузка включается по очереди</p><div style="flex:1"></div><p class="who">Бригада, PCS</p></div>
+<div class="flowcard rise d3"><p class="num">5</p><h3>Работа</h3><p class="txt">SOC, мощность и оставшееся время — у диспетчера; при необходимости — замена машины</p><div style="flex:1"></div><p class="who">EMS, диспетчер</p></div>
+<div class="flowcard rise d3"><p class="num">6</p><h3>Возврат</h3><p class="txt">Сеть восстановлена: нагрузка переводится на сеть, СНЭ отключается и едет на заряд</p><div style="flex:1"></div><p class="who">Бригада, диспетчер</p></div>
+</div>
+<div class="callout rise d4" style="margin-top:32px"><p><span class="hl">Диспетчер видит каждую мобильную СНЭ:</span> местоположение по ГЛОНАСС, SOC, мощность и оставшееся время работы — по LTE с резервным каналом. Замену можно направить заранее, до глубокого разряда.</p></div>
+<div class="logo-badge"><img src="/_blob/9426e3e56a80a0612becac71f6dd5278" alt="Логотип ANTAGRUS" width="256" height="81"></div>
+<aside>Перевод нагрузки обратно на сеть идёт с кратковременным перерывом или без него — если в пункте подключения есть устройство синхронизации. Порядок действий бригады закрепляется в технологической карте сетевой организации.</aside>
+</section>

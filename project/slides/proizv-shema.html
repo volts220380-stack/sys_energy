@@ -1,0 +1,25 @@
+<section id="proizv-shema">
+<p class="eyebrow">Схема подключения и управление</p>
+<h2>Два варианта реализации</h2>
+<div class="cards cols-2">
+<div class="card rise d1">
+<p class="num">ВАРИАНТ А · РЕКОМЕНДУЕМЫЙ</p>
+<h3>Параллельная работа с сетью</h3>
+<p class="txt">СНЭ подключается к секции РУ 6(10) кВ. EMS измеряет переток на вводах ЦП и днём выдаёт мощность, равную нагрузке административных зданий, удерживая ввод не выше допустимой. Переключений у потребителей нет — соответствует режиму из ТЗ.</p>
+</div>
+<div class="card rise d2" style="border-top-color:#7D8B96">
+<p class="num" style="color:#5A6872">ВАРИАНТ Б</p>
+<h3>Островная работа выделенного фидера</h3>
+<p class="txt">Фидер административных зданий днём отделяется от сети, PCS формирует сеть и питает его. Вечером — синхронизация и перевод на сеть. Нужны дополнительные коммутации и блокировки.</p>
+</div>
+</div>
+<div style="flex:1"></div>
+<h3 style="font-size:28px">Ключевые элементы автоматики</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:16px">
+<p class="chip fade d2"><b>EMS</b> — ограничение перетока по вводу ЦП</p>
+<p class="chip fade d2"><b>ПА</b> — разгрузка и отключение СНЭ при аварии</p>
+<p class="chip fade d3"><b>РЗА</b> — учёт подпитки КЗ от PCS</p>
+<p class="chip fade d3"><b>АСКУЭ</b> — учёт заряда и разряда</p>
+</div>
+<div class="logo-badge"><img src="/_blob/9426e3e56a80a0612becac71f6dd5278" alt="Логотип ANTAGRUS" width="256" height="81"></div>
+</section>

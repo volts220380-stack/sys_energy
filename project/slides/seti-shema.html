@@ -1,0 +1,40 @@
+<section id="seti-shema" class="alt">
+<p class="eyebrow">Сетевые организации · схема подключения</p>
+<h2>Подключение мобильной СНЭ к ТП объекта</h2>
+<div style="display:flex;gap:64px">
+<div style="position:relative;width:1040px;height:580px;flex:none">
+<svg data-alt="decorative" style="position:absolute;left:0;top:0" width="1040" height="580" viewBox="0 0 1040 580">
+<line x1="200" y1="105" x2="280" y2="105" stroke="#B4410C" stroke-width="5" stroke-dasharray="10 8"/>
+<line x1="224" y1="85" x2="256" y2="125" stroke="#B4410C" stroke-width="6"/>
+<line x1="256" y1="85" x2="224" y2="125" stroke="#B4410C" stroke-width="6"/>
+<line x1="480" y1="105" x2="500" y2="105" stroke="#0F1F2C" stroke-width="5"/>
+<line x1="500" y1="105" x2="534" y2="78" stroke="#B4410C" stroke-width="5" stroke-linecap="round"/>
+<line x1="540" y1="105" x2="560" y2="105" stroke="#0F1F2C" stroke-width="5"/>
+<circle cx="500" cy="105" r="5" fill="#0F1F2C"/>
+<circle cx="540" cy="105" r="5" fill="#0F1F2C"/>
+<line x1="760" y1="105" x2="840" y2="105" stroke="#0F1F2C" stroke-width="5"/>
+<polygon points="840,105 822,95 822,115" fill="#0F1F2C"/>
+<line x1="660" y1="172" x2="660" y2="250" stroke="#0A7A55" stroke-width="6"/>
+<polygon points="660,172 648,194 672,194" fill="#0A7A55"/>
+<line x1="660" y1="350" x2="660" y2="420" stroke="#0A7A55" stroke-width="6" stroke-dasharray="12 8"/>
+</svg>
+<div class="node" style="left:0;top:40px;width:200px;height:130px"><p>Питающая сеть 6(10) кВ</p></div>
+<div class="node" style="left:280px;top:40px;width:200px;height:130px"><p>ТП 6(10)/0,4 кВ</p></div>
+<div class="node" style="left:560px;top:40px;width:200px;height:130px"><p>РУ-0,4 кВ ТП</p></div>
+<div class="node key" style="left:840px;top:40px;width:200px;height:130px"><p>Социально значимый потребитель</p></div>
+<p class="lbl-pin" style="left:150px;top:190px;width:180px;text-align:center;color:#B4410C;font-weight:600">авария</p>
+<p class="lbl-pin" style="left:410px;top:190px;width:220px;text-align:center;color:#B4410C;font-weight:600">видимый разрыв</p>
+<div class="node tight" style="left:500px;top:250px;width:320px;height:100px"><p>Пункт подключения РИСЭ 0,4 кВ</p></div>
+<p class="lbl-pin" style="left:684px;top:370px;color:#075E41;font-weight:600">кабели с разъёмами</p>
+<div class="node bess" style="left:440px;top:420px;width:440px;height:140px"><p style="font-weight:700">Мобильная СНЭ</p><p class="nsub">АКБ · сетеобразующий инвертор 0,4 кВ</p></div>
+<p class="lbl-pin" style="left:0;top:424px;white-space:normal;width:400px;color:#44525E">Больница, школа, котельная, водоканал питаются от мобильной СНЭ до восстановления сети</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:36px">
+<div class="step rise d1"><p class="badge">1</p><div><h3>Выезд</h3><p class="txt">Заряженная СНЭ выезжает к объекту; SOC и местоположение — у диспетчера</p></div></div>
+<div class="step rise d2"><p class="badge">2</p><div><h3>Подключение</h3><p class="txt">Ввод 0,4 кВ отключается от трансформатора с видимым разрывом, кабели — к пункту подключения РИСЭ</p></div></div>
+<div class="step rise d3"><p class="badge">3</p><div><h3>Питание</h3><p class="txt">Инвертор формирует сеть 0,4 кВ — объект работает без шума до восстановления сети</p></div></div>
+</div>
+</div>
+<div class="logo-badge"><img src="/_blob/9426e3e56a80a0612becac71f6dd5278" alt="Логотип ANTAGRUS" width="256" height="81"></div>
+<aside>Видимый разрыв между трансформатором и РУ-0,4 кВ исключает обратную трансформацию — подачу напряжения в сеть 6(10) кВ. Порядок подключения закрепляется в технологической карте сетевой организации; если на ТП нет пункта подключения РИСЭ, его предусматривают проектом. Инвертор должен поддерживать режим формирования сети (grid-forming) — это требование к поставщику.</aside>
+</section>

@@ -1,0 +1,43 @@
+<section id="sh-proizv-kontur" class="alt">
+<p class="eyebrow">Промышленные предприятия · контур регулирования</p>
+<h2>Как EMS удерживает мощность на вводе ЦП</h2>
+<div style="display:flex;gap:56px">
+<div style="position:relative;width:1020px;height:600px;flex:none">
+<svg data-alt="decorative" style="position:absolute;left:0;top:0" width="1020" height="600" viewBox="0 0 1020 600">
+<g stroke="#0F1F2C" stroke-width="5">
+<line x1="500" y1="110" x2="500" y2="230"/>
+<line x1="140" y1="230" x2="140" y2="330"/>
+<line x1="480" y1="230" x2="480" y2="330"/>
+<line x1="780" y1="230" x2="780" y2="330"/>
+</g>
+<line x1="40" y1="230" x2="1000" y2="230" stroke="#0F1F2C" stroke-width="9"/>
+<circle cx="500" cy="150" r="12" fill="#F3F5F1" stroke="#0A7A55" stroke-width="5"/>
+<path d="M512,150 H640 V55 H720" fill="none" stroke="#0A7A55" stroke-width="4" stroke-dasharray="10 8"/>
+<line x1="940" y1="110" x2="940" y2="330" stroke="#0A7A55" stroke-width="4" stroke-dasharray="10 8"/>
+<polygon points="940,330 930,312 950,312" fill="#0A7A55"/>
+<polygon points="720,55 702,45 702,65" fill="#0A7A55"/>
+<line x1="0" y1="540" x2="60" y2="540" stroke="#0F1F2C" stroke-width="5"/>
+<line x1="360" y1="540" x2="420" y2="540" stroke="#0A7A55" stroke-width="4" stroke-dasharray="10 8"/>
+</svg>
+<div class="node key" style="left:340px;top:0;width:320px;height:110px"><p class="nt">ЦП на реконструкции</p><p>предел P доп</p></div>
+<div class="node bess" style="left:720px;top:0;width:300px;height:110px"><p class="nt">EMS / PPC</p></div>
+<p class="lbl-pin" style="left:520px;top:162px;color:#075E41;font-weight:600">P ввода</p>
+<p class="lbl-pin" style="left:40px;top:186px;color:#0F1F2C;font-weight:600">РУ 6(10) кВ предприятия</p>
+<p class="lbl-pin" style="left:800px;top:262px;color:#075E41;font-weight:600">уставка P</p>
+<div class="node" style="left:0;top:330px;width:280px;height:160px"><p class="nt">Непрерывное производство</p><p class="nsub">24/7 — от сети</p></div>
+<div class="node" style="left:340px;top:330px;width:280px;height:160px"><p class="nt">Адм. здания</p><p class="nsub">днём — от СНЭ</p></div>
+<div class="node bess" style="left:680px;top:330px;width:340px;height:160px"><p class="nt">СНЭ</p><p class="nsub">КРУ, трансформатор, PCS, АКБ</p></div>
+<p class="lbl-pin" style="left:76px;top:526px;color:#44525E">силовая связь</p>
+<p class="lbl-pin" style="left:436px;top:526px;color:#44525E">измерение и управление</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:32px">
+<h3 style="font-size:28px">Логика EMS</h3>
+<div class="step"><p class="badge">1</p><p class="txt">Днём СНЭ разряжается так, чтобы P ввода ≤ P доп — фактически покрывает нагрузку административных зданий</p></div>
+<div class="step"><p class="badge">2</p><p class="txt">Ночью заряд мощностью не выше P доп − P ввода</p></div>
+<div class="step"><p class="badge">3</p><p class="txt">Неснижаемый резерв SOC и ограничения от ПА</p></div>
+<div class="step"><p class="badge">4</p><p class="txt">P доп и график задаёт диспетчер предприятия через SCADA</p></div>
+</div>
+</div>
+<div class="logo-badge"><img src="/_blob/9426e3e56a80a0612becac71f6dd5278" alt="Логотип ANTAGRUS" width="256" height="81"></div>
+<aside>Измерение мощности на вводах центра питания — через ТТ и ТН ввода и измерительный прибор с передачей в EMS. Канал измерения резервируется: при его потере EMS переходит на безопасный режим по заданному графику.</aside>
+</section>

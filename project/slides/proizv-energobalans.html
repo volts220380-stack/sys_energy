@@ -1,0 +1,22 @@
+<section id="proizv-energobalans" class="alt">
+<p class="eyebrow">Энергобаланс одного блока 11,79 МВт·ч</p>
+<h2>Сколько дневной нагрузки покрывает СНЭ</h2>
+<div style="display:flex;gap:56px">
+<table class="tbl roomy" style="width:1000px;flex:none">
+<tr><th>Нагрузка</th><th>Часы</th><th>Энергия</th><th>Доля ёмкости</th></tr>
+<tr><td class="key">0,8 МВт</td><td>9 ч</td><td>7,2 МВт·ч</td><td class="good">61% — с запасом</td></tr>
+<tr><td class="key">1,1 МВт</td><td>9 ч</td><td>9,9 МВт·ч</td><td class="good">84% — рабочий режим</td></tr>
+<tr><td class="key">1,2 МВт</td><td>9 ч</td><td>10,8 МВт·ч</td><td style="color:#B4410C">92% — на пределе окна SOC</td></tr>
+<tr><td class="key">2,0 МВт</td><td>9 ч</td><td>18,0 МВт·ч</td><td style="color:#B4410C">153% — второй блок или только пиковые часы</td></tr>
+<tr><td class="key">5,0 МВт</td><td>2,4 ч</td><td>11,8 МВт·ч</td><td>100% — срезание короткого пика</td></tr>
+</table>
+<div style="flex:1;display:flex;flex-direction:column;gap:28px">
+<h3 style="font-size:28px">Условия применимости</h3>
+<div class="step"><p class="badge">1</p><p class="txt">Ночью хватает свободной мощности на заряд: P производства + P заряда ≤ P доп</p></div>
+<div class="step"><p class="badge">2</p><p class="txt">Мощность PCS не ниже пика административной нагрузки — 5 МВт с запасом</p></div>
+<div class="step"><p class="badge">3</p><p class="txt">Баланс подтверждается на почасовых графиках нагрузки за 12 месяцев (ТЗ, разд. 8, п. 10)</p></div>
+</div>
+</div>
+<div class="logo-badge"><img src="/_blob/9426e3e56a80a0612becac71f6dd5278" alt="Логотип ANTAGRUS" width="256" height="81"></div>
+<aside>Энергия рассчитана как мощность, умноженная на часы. Доля — от номинальной ёмкости 11,79 МВт·ч без учёта рабочего окна SOC, деградации и потерь.</aside>
+</section>
